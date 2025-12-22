@@ -16,6 +16,12 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   pin_code_fields: ^8.0.1
+  image_picker: ^1.2.1
+  http: ^1.6.0
+  logger: ^2.6.2
+  shared_preferences: ^2.5.4
+
+
 
 dev_dependencies:
   flutter_test:

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/screens/login_page.dart';
+import 'package:task_manager/ui/screens/main_nav_holder_screen.dart';
+import 'package:task_manager/ui/screens/sign_up_screen.dart';
 import 'package:task_manager/ui/screens/splash_screen.dart';
+import 'package:task_manager/ui/screens/update_profile_screen.dart';
 
 class TaskManagerApp extends StatelessWidget {
   const TaskManagerApp({super.key});
+  static GlobalKey<NavigatorState> navigator = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +46,15 @@ class TaskManagerApp extends StatelessWidget {
         )
       ),
       home: SplashScreen(),
+      initialRoute: '/SplashScreen',
+      routes: {
+        '/SplashScreen' :(context)=> SplashScreen(),
+        '/Login' :(context)=> LoginPage(),
+        '/SignUp' :(context)=> SignUpScreen(),
+        '/NavBar' :(context)=> MainNavHolderScreen(),
+        '/UpdateProfile' :(context)=> UpdateProfileScreen(),
+
+      },
     );
   }
 }

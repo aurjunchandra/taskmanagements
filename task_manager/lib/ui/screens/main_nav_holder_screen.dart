@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:task_manager/ui/screens/cancelled_task_screen.dart';
+import 'package:task_manager/ui/screens/completed_task_screen.dart';
 import 'package:task_manager/ui/screens/new_task_screen.dart';
 import 'package:task_manager/ui/screens/progress_task_screen.dart';
+
 class MainNavHolderScreen extends StatefulWidget {
   const MainNavHolderScreen({super.key});
 
@@ -14,8 +17,10 @@ class _MainNavHolderScreenState extends State<MainNavHolderScreen> {
  List <Widget> _screens =[
    NewTaskScreen(),
    ProgressTaskScreen(),
-   ProgressTaskScreen(),
-   ProgressTaskScreen()
+   CompletedTaskScreen(),
+   CancelTaskScreen(),
+
+
 
  ] ;
   @override
@@ -33,9 +38,10 @@ class _MainNavHolderScreenState extends State<MainNavHolderScreen> {
           },
           destinations: [
         NavigationDestination(icon: Icon(Icons.home), label: 'New Task'),
+        NavigationDestination(icon: Icon(Icons.description_outlined), label: 'Progress'),
         NavigationDestination(icon: Icon(Icons.done_all_outlined), label: 'Completed'),
         NavigationDestination(icon: Icon(Icons.close), label: 'Canceled'),
-        NavigationDestination(icon: Icon(Icons.description_outlined), label: 'Progress'),
+
 
       ]),
     );
