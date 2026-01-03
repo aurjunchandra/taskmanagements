@@ -7,6 +7,7 @@ class Urls {
   static String newTaskUrl = '$_baseUrl/listTaskByStatus/New';
   static String progressTaskUrl = '$_baseUrl/listTaskByStatus/Progress';
   static String completedTaskUrl = '$_baseUrl/listTaskByStatus/Completed';
+  static String updateProfileUrl = '$_baseUrl/profileUpdate';
   static String deleteTaskUrl(String taskID) => '$_baseUrl/deleteTask/$taskID';
   static String taskListUrl(String status) => '$_baseUrl/listTaskByStatus/$status';
 

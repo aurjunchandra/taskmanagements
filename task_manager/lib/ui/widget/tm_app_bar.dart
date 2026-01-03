@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:task_manager/ui/controller/auth_controller.dart';
 import 'package:task_manager/ui/screens/update_profile_screen.dart';
@@ -8,6 +10,7 @@ class TMAppBar extends StatelessWidget implements PreferredSizeWidget{
 
   @override
   Widget build(BuildContext context) {
+    final profilePhoto =AuthController.userModel!.photo;
     return InkWell(
       onTap: (){Navigator.push(context, MaterialPageRoute(builder: (context)=>UpdateProfileScreen()));
       },
@@ -16,15 +19,17 @@ class TMAppBar extends StatelessWidget implements PreferredSizeWidget{
           title: Row(
             children: [
               //Image.asset('assets/images/me.png', width: 30, height: 30,),
-              CircleAvatar(),
+              CircleAvatar(
+                child: profilePhoto.isNotEmpty ? Image.memory(jsonDecode(profilePhoto)) :Icon(Icons.person)
+              ),
               SizedBox(width: 8,),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Aurjun Mandal',
+                  Text('${AuthController.userModel!.firstName}' '${AuthController.userModel!.lastName}',
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Colors.white),
                   ),
-                  Text('aurjunbiz@gmail.com',
+                  Text(AuthController.userModel!.email,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.white),
                   )
                 ],

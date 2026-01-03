@@ -24,8 +24,9 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _moveToNextScreen()  async {
     await Future.delayed(Duration(seconds: 3));
-    final bool isLogedIn = await AuthController.isUserLogIn();
-    if(isLogedIn){
+    await AuthController.getUserData();
+    final bool isLoggedIn = await AuthController.isUserLogIn();
+    if(isLoggedIn){
       Navigator.pushReplacementNamed(context, '/NavBar');
     }else{
       Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>LoginPage()));

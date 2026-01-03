@@ -42,6 +42,7 @@ factory UserModel.fromJson(Map<String, dynamic> jsonData){
     "firstName":firstName,
     "lastName": lastName,
     "mobile": mobile,
+    "photo" : photo
 
   };
   }
